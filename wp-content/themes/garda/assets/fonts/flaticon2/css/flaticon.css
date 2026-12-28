@@ -1,0 +1,165 @@
+@font-face {
+  font-family: "Flaticon V2";
+  src: url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.eot");
+  src: url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.eot#iefix") format("embedded-opentype"),
+       url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.woff2") format("woff2"),
+       url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.woff") format("woff"),
+       url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.ttf") format("truetype"),
+       url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.svg#flaticon2") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "Flaticon V2";
+    src: url("/wp-content/themes/garda/assets/fonts/flaticon2/fonts/flaticon.svg#Flaticon") format("svg");
+  }
+}
+
+[class^="flaticon2-"]:before, [class*=" flaticon2-"]:before,
+[class^="flaticon2-"]:after, [class*=" flaticon2-"]:after {   
+  font-family: Flaticon V2;
+  font-size: inherit;
+  font-style: normal;
+  font-weight: normal;
+}
+
+.flaticon2-team:before {
+    content: "\f101";
+}
+.flaticon2-phone:before {
+    content: "\f102";
+}
+.flaticon2-tulip:before {
+    content: "\f103";
+}
+.flaticon2-germination:before {
+    content: "\f104";
+}
+.flaticon2-oak-leaf:before {
+    content: "\f105";
+}
+.flaticon2-seed:before {
+    content: "\f106";
+}
+.flaticon2-solved:before {
+    content: "\f107";
+}
+.flaticon2-right-arrow:before {
+    content: "\f108";
+}
+.flaticon2-left:before {
+    content: "\f109";
+}
+.flaticon2-up-right:before {
+    content: "\f10a";
+}
+.flaticon2-help:before {
+    content: "\f10b";
+}
+.flaticon2-medal:before {
+    content: "\f10c";
+}
+.flaticon2-farming:before {
+    content: "\f10d";
+}
+.flaticon2-menu:before {
+    content: "\f10e";
+}
+.flaticon2-next:before {
+    content: "\f10f";
+}
+.flaticon2-send:before {
+    content: "\f110";
+}
+.flaticon2-complete:before {
+    content: "\f111";
+}
+.flaticon2-low-price:before {
+    content: "\f112";
+}
+.flaticon2-planting:before {
+    content: "\f113";
+}
+.flaticon2-crown:before {
+    content: "\f114";
+}
+.flaticon2-verified-protection:before {
+    content: "\f115";
+}
+.flaticon2-notebook:before {
+    content: "\f116";
+}
+.flaticon2-repairing-service:before {
+    content: "\f117";
+}
+.flaticon2-house:before {
+    content: "\f118";
+}
+.flaticon2-email:before {
+    content: "\f119";
+}
+.flaticon2-email-1:before {
+    content: "\f11a";
+}
+.flaticon2-like:before {
+    content: "\f11b";
+}
+.flaticon2-map:before {
+    content: "\f11c";
+}
+.flaticon2-plant:before {
+    content: "\f11d";
+}
+.flaticon2-home:before {
+    content: "\f11e";
+}
+.flaticon2-grass:before {
+    content: "\f11f";
+}
+.flaticon2-lawn-mower:before {
+    content: "\f120";
+}
+.flaticon2-faucet:before {
+    content: "\f121";
+}
+.flaticon2-sprout:before {
+    content: "\f122";
+}
+.flaticon2-shears:before {
+    content: "\f123";
+}
+.flaticon2-briefcase:before {
+    content: "\f124";
+}
+.flaticon2-field:before {
+    content: "\f125";
+}
+.flaticon2-satisfaction:before {
+    content: "\f126";
+}
+.flaticon2-time:before {
+    content: "\f127";
+}
+.flaticon2-play:before {
+    content: "\f128";
+}
+.flaticon2-location:before {
+    content: "\f129";
+}
+.flaticon2-call:before {
+    content: "\f12a";
+}
+.flaticon2-email-2:before {
+    content: "\f12b";
+}
+.flaticon2-creative:before {
+    content: "\f12c";
+}
+.flaticon2-meeting:before {
+    content: "\f12d";
+}
+.flaticon2-success:before {
+    content: "\f12e";
+}

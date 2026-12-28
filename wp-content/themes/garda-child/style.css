@@ -1,0 +1,1063 @@
+/*
+Theme Name: Garda Child
+Theme URI: http://demo.casethemes.net/garda
+Author: Case-Themes
+Author URI: https://themeforest.net/user/case-themes/
+Description: Garda child theme with the Aakash Green design system.
+Version: 2.0.0
+License: ThemeForest
+License URI: https://themeforest.net/licenses
+Text Domain: garda-child
+Template: garda
+*/
+
+/* ==========================================================================
+   1. Tokens — derived from the Garda theme so new and existing sections match
+   ========================================================================== */
+:root {
+  /* Brand colours (from Garda: --primary-color, gradient #72bf45 -> #003c03) */
+  --ag-forest: #003c03;
+  --ag-forest-2: #0d4f14;
+  --ag-primary: #26a02c;
+  --ag-bright: #72bf45;
+  --ag-gradient: linear-gradient(to right, #72bf45, #003c03);
+  --ag-gradient-text: linear-gradient(to right, #72bf45 0%, #5aa83a 30%, #2e7d32 60%, #003c03 100%);
+
+  /* Neutrals (heading colour = Garda's rgb(0,40,19); cream = Garda's form/pattern background) */
+  --ag-heading: #002813;
+  --ag-text: #4b5750;
+  --ag-text-strong: #26302a;
+  --ag-link: #196923;
+  --ag-cream: #f4f3f0;
+  --ag-surface: #ffffff;
+  --ag-line: #e2e9e2;
+  --ag-line-strong: #c4d3c5;
+  --ag-on-dark: #ffffff;
+  --ag-on-dark-muted: #d4e6d6;
+
+  /* Type */
+  --ag-font-heading: 'Titillium Web', 'Roboto', system-ui, sans-serif;
+  --ag-font-body: 'Roboto', system-ui, sans-serif;
+  --ag-fs-kicker: 1.125rem;
+  --ag-fs-title: clamp(2rem, 1.45rem + 1.5vw, 2.75rem);
+  --ag-fs-card-title: 1.375rem;
+  --ag-fs-lead: 1.0625rem;
+  --ag-fs-body: 1rem;
+
+  /* Shape scale: controls / cards / feature panels (Garda's leaf corner) */
+  --ag-r-control: 8px;
+  --ag-r-card: 20px;
+  --ag-r-panel: 48px 0 48px 0;
+
+  /* Rhythm */
+  --ag-section-y: clamp(64px, 5vw + 32px, 100px);
+  --ag-gap: 24px;
+  --ag-container: 1200px;
+  --ag-shadow: 0 10px 30px rgb(0 40 19 / 0.07);
+  --ag-shadow-hover: 0 16px 40px rgb(0 40 19 / 0.12);
+
+  --ag-pattern: url("/wp-content/uploads/2026/03/bg-ricing-1.png");
+  --ag-pattern-dark: url("/wp-content/uploads/2022/04/bg-call-to-action.png");
+}
+
+/* ==========================================================================
+   2. Theme normalisation — one style for labels, titles, buttons and fields
+   ========================================================================== */
+
+/* Section labels ("ABOUT AAKASH", "OUR TEAM", "CONTACT US", ...) */
+#pxl-main .gradient-h1 .elementor-heading-title,
+#pxl-main .gradient-heading .elementor-heading-title,
+#pxl-main .pxl-heading .pxl-item--subtitle,
+#pxl-main .elementor-element-e05730b .elementor-heading-title {
+  font-family: var(--ag-font-body) !important;
+  font-size: var(--ag-fs-kicker) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.3 !important;
+  text-transform: uppercase;
+}
+
+/* Section titles */
+#pxl-main .pxl-heading .pxl-item--title,
+#pxl-main .elementor-element-910f5bb .elementor-heading-title,
+#pxl-main .elementor-element-c84500f .elementor-heading-title {
+  font-family: var(--ag-font-heading);
+  font-size: var(--ag-fs-title);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+#pxl-main .elementor-element-910f5bb .elementor-heading-title,
+#pxl-main .elementor-element-c84500f .elementor-heading-title {
+  color: var(--ag-heading);
+}
+
+/* Card / block titles built with the plain Elementor heading widget */
+#pxl-main .elementor-widget-heading:not(.gradient-h1, .gradient-heading) h2.elementor-heading-title,
+#pxl-main .elementor-widget-heading h3.elementor-heading-title {
+  font-family: var(--ag-font-heading);
+  color: var(--ag-heading);
+}
+
+#pxl-main .elementor-widget-heading h3.elementor-heading-title {
+  font-size: var(--ag-fs-card-title);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Primary button: one shape and gradient everywhere (Garda .btn-gradient) */
+#pxl-wapper .wpcf7 input.wpcf7-submit,
+#pxl-wapper .career-right .wpcf7-submit {
+  font-family: var(--ag-font-body) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  min-block-size: 52px;
+  height: auto !important;
+  padding: 14px 32px !important;
+  border: 0 !important;
+  border-radius: var(--ag-r-control) !important;
+  background: var(--ag-gradient) !important;
+  color: var(--ag-on-dark) !important;
+  min-width: 0 !important;
+}
+
+/* Form fields: one field style for every Contact Form 7 form */
+#pxl-wapper .wpcf7 input.wpcf7-form-control:is([type="text"], [type="email"], [type="tel"], [type="url"], [type="number"], [type="date"]),
+#pxl-wapper .wpcf7 textarea.wpcf7-form-control,
+#pxl-wapper .wpcf7 select.wpcf7-form-control {
+  font-family: var(--ag-font-body) !important;
+  font-size: 1rem !important;
+  color: var(--ag-text-strong) !important;
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-line-strong) !important;
+  border-radius: var(--ag-r-control) !important;
+  box-shadow: none !important;
+  min-block-size: 54px;
+  height: auto !important;
+  padding: 14px 18px !important;
+  line-height: 1.4 !important;
+}
+
+#pxl-wapper .wpcf7 textarea.wpcf7-form-control {
+  min-block-size: 150px;
+}
+
+#pxl-wapper .wpcf7 .wpcf7-form-control::placeholder {
+  color: #6b766e;
+  opacity: 1;
+}
+
+#pxl-wapper .wpcf7 .wpcf7-form-control:focus-visible {
+  outline: 3px solid var(--ag-bright) !important;
+  outline-offset: 1px;
+  border-color: var(--ag-primary) !important;
+}
+
+/* Theme's custom select replacement */
+#pxl-wapper .wpcf7 .pxl-select-higthlight {
+  font-family: var(--ag-font-body) !important;
+  font-size: 1rem !important;
+  color: var(--ag-text-strong) !important;
+  background-color: var(--ag-surface) !important;
+  border: 1px solid var(--ag-line-strong) !important;
+  border-radius: var(--ag-r-control) !important;
+  height: 54px !important;
+  min-block-size: 0 !important;
+  padding: 0 44px 0 18px !important;
+  line-height: 52px !important;
+  box-shadow: none !important;
+}
+
+/* Careers page: same heading and card shapes as the rest of the site */
+#pxl-main .career-heading {
+  font-family: var(--ag-font-heading) !important;
+  font-size: var(--ag-fs-title) !important;
+  line-height: 1.2 !important;
+  color: var(--ag-heading) !important;
+  text-align: start !important;
+  margin-block-end: 40px !important;
+  text-wrap: balance;
+}
+
+#pxl-main .career-heading span {
+  background: var(--ag-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+
+#pxl-main .career-right,
+#pxl-main .career-form {
+  border-radius: var(--ag-r-card) !important;
+  border: 1px solid var(--ag-line) !important;
+  box-shadow: var(--ag-shadow) !important;
+}
+
+#pxl-main .career-point .icon {
+  background: var(--ag-cream) !important;
+  color: var(--ag-link) !important;
+  border: 1px solid var(--ag-line-strong);
+}
+
+#pxl-main .career-point p {
+  color: var(--ag-text) !important;
+}
+
+#pxl-main .career-form .custom-upload {
+  background: var(--ag-surface) !important;
+  border: 1px solid var(--ag-line-strong) !important;
+  border-radius: var(--ag-r-control) !important;
+}
+
+/* Elementor nested tabs (R&D page) — same look as .ag2-tab */
+#pxl-main .e-n-tabs-heading {
+  gap: 8px !important;
+  padding-block-end: 12px;
+  border-block-end: 1px solid var(--ag-line);
+}
+
+#pxl-main .e-n-tabs-heading button.e-n-tab-title {
+  position: relative;
+  flex: 1 1 auto;
+  min-block-size: 46px;
+  height: auto;
+  padding: 10px 20px !important;
+  border-radius: var(--ag-r-control) !important;
+  border: 1px solid var(--ag-line-strong) !important;
+  background: var(--ag-surface) !important;
+  color: var(--ag-heading) !important;
+  font-family: var(--ag-font-body) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.3 !important;
+}
+
+#pxl-main .e-n-tabs-heading button.e-n-tab-title:hover {
+  border-color: var(--ag-primary) !important;
+}
+
+#pxl-main .e-n-tabs-heading button.e-n-tab-title[aria-selected="true"] {
+  background: var(--ag-forest) !important;
+  border-color: var(--ag-forest) !important;
+  color: var(--ag-on-dark) !important;
+}
+
+#pxl-main .e-n-tabs-heading button.e-n-tab-title[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 6px;
+  border-block-end: 3px solid var(--ag-bright);
+  border-radius: 2px;
+}
+
+#pxl-main .e-n-tabs-heading .e-n-tab-title-text {
+  color: inherit !important;
+}
+
+/* Contact Us 4-office grid — prevents horizontal overflow at all widths */
+#pxl-main .elementor-element-ab58c1a {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 28px !important;
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  margin-block-start: 16px !important;
+}
+
+#pxl-main .elementor-element-ab58c1a > .e-con {
+  inline-size: 100% !important;
+  max-inline-size: 100% !important;
+  min-inline-size: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#pxl-main .elementor-element-ab58c1a .pxl-getintouch .pxl-item--inner,
+#pxl-main .elementor-element-ab58c1a .pxl-getintouch a,
+#pxl-main .elementor-element-ab58c1a .pxl-getintouch span {
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+@media (max-width: 1024px) {
+  #pxl-main .elementor-element-ab58c1a {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #pxl-main .elementor-element-ab58c1a {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================================
+   3. Aakash Green section system (.ag2)
+   ========================================================================== */
+.ag2 {
+  font-family: var(--ag-font-body);
+  font-size: var(--ag-fs-body);
+  line-height: 1.65;
+  color: var(--ag-text);
+}
+
+.ag2 :where(h2, h3, h4) {
+  font-family: var(--ag-font-heading);
+  color: var(--ag-heading);
+  font-weight: 700;
+  margin: 0;
+}
+
+.ag2 :where(p, ul, ol) {
+  margin: 0;
+}
+
+.ag2-section {
+  padding-block: var(--ag-section-y);
+  background: var(--ag-surface);
+}
+
+.ag2-section--first {
+  padding-block-start: 0;
+}
+
+.ag2-section--tint {
+  background-color: var(--ag-cream);
+  background-image: var(--ag-pattern);
+  background-size: cover;
+  background-position: center;
+}
+
+.ag2-section--dark {
+  background-color: var(--ag-forest);
+  background-image: var(--ag-pattern-dark), linear-gradient(135deg, var(--ag-forest) 0%, var(--ag-forest-2) 100%);
+  background-size: cover, auto;
+  background-position: center;
+  color: var(--ag-on-dark-muted);
+}
+
+.ag2-container {
+  max-inline-size: var(--ag-container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* Section header: label + title + lead, same as Garda section headers */
+.ag2-head {
+  max-inline-size: 760px;
+  margin-block-end: 48px;
+  display: grid;
+  gap: 12px;
+}
+
+.ag2-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ag2-head--split {
+  max-inline-size: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  column-gap: 48px;
+}
+
+.ag2-kicker {
+  font-family: var(--ag-font-body);
+  font-size: var(--ag-fs-kicker);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  background: var(--ag-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  justify-self: start;
+}
+
+.ag2-head--center .ag2-kicker {
+  justify-self: center;
+}
+
+.ag2 .ag2-title {
+  font-size: var(--ag-fs-title);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.ag2-lead {
+  font-size: var(--ag-fs-lead);
+  color: var(--ag-text);
+  max-inline-size: 62ch;
+  text-wrap: pretty;
+}
+
+.ag2-head--center .ag2-lead {
+  margin-inline: auto;
+}
+
+.ag2-section--dark .ag2-kicker {
+  background: none;
+  color: var(--ag-bright);
+}
+
+.ag2-section--dark .ag2-title {
+  color: var(--ag-on-dark);
+}
+
+.ag2-section--dark .ag2-lead {
+  color: var(--ag-on-dark-muted);
+}
+
+/* Buttons */
+.ag2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ag2 .ag2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 52px;
+  padding: 0 28px;
+  border-radius: var(--ag-r-control);
+  font-family: var(--ag-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 2px solid transparent;
+  background: var(--ag-gradient);
+  color: var(--ag-on-dark);
+  transition: filter 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ag2 .ag2-btn:hover {
+  color: var(--ag-on-dark);
+  filter: brightness(1.08);
+}
+
+.ag2 .ag2-btn--ghost {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.ag2 .ag2-btn--ghost:hover {
+  background: rgb(255 255 255 / 0.12);
+  filter: none;
+}
+
+.ag2 .ag2-btn::after {
+  content: "\2192";
+  font-weight: 400;
+}
+
+/* Text link with arrow */
+.ag2 .ag2-link {
+  color: var(--ag-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.ag2 .ag2-link:hover {
+  color: var(--ag-forest);
+}
+
+/* ==========================================================================
+   4. Cards
+   ========================================================================== */
+.ag2-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--ag-gap);
+}
+
+.ag2-cards--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+/* 5 items: 3 + 2 centred instead of a lone orphan */
+.ag2-cards--wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ag2-cards--wrap > .ag2-card {
+  flex: 1 1 300px;
+  max-inline-size: calc((100% - 2 * var(--ag-gap)) / 3);
+}
+
+.ag2-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 32px 28px;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-line);
+  border-radius: var(--ag-r-card);
+  box-shadow: var(--ag-shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ag2-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .ag2-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ag-shadow-hover);
+    border-color: var(--ag-line-strong);
+  }
+}
+
+.ag2-card-num {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: var(--ag-gradient);
+  color: var(--ag-on-dark);
+  font-family: var(--ag-font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin-block-end: 6px;
+}
+
+.ag2 .ag2-card h3 {
+  font-size: var(--ag-fs-card-title);
+  line-height: 1.3;
+}
+
+.ag2-card p,
+.ag2-card li {
+  color: var(--ag-text);
+}
+
+.ag2-card ul {
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 6px;
+}
+
+.ag2-card ul li::marker {
+  color: var(--ag-primary);
+}
+
+.ag2-card .ag2-link {
+  margin-block-start: auto;
+  padding-block-start: 8px;
+}
+
+/* ==========================================================================
+   5. Stats (KPIs) and impact counters
+   ========================================================================== */
+.ag2-stats-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px 48px;
+  margin-block-end: 48px;
+}
+
+.ag2-stats-head .ag2-head {
+  margin: 0;
+}
+
+.ag2-kpis {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--ag-gap);
+}
+
+.ag2-kpi {
+  padding: 28px 20px;
+  border-radius: var(--ag-r-card);
+  text-align: center;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(114 191 69 / 0.4);
+}
+
+.ag2-kpi--light {
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-line);
+  box-shadow: var(--ag-shadow);
+}
+
+.ag2-kpi-val {
+  display: block;
+  font-family: var(--ag-font-heading);
+  font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ag-bright);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ag2-kpi--light .ag2-kpi-val {
+  background: var(--ag-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ag2-kpi-lbl {
+  display: block;
+  margin-block-start: 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ag-on-dark);
+}
+
+.ag2-kpi--light .ag2-kpi-lbl {
+  color: var(--ag-heading);
+}
+
+.ag2-kpi-sub {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 0.875rem;
+  color: var(--ag-on-dark-muted);
+}
+
+.ag2-kpi--light .ag2-kpi-sub {
+  color: var(--ag-text);
+}
+
+/* ==========================================================================
+   6. Process steps (climate challenge flow)
+   ========================================================================== */
+.ag2-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 16px;
+  counter-reset: ag2-step;
+}
+
+.ag2-step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 22px 16px;
+  text-align: center;
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-line);
+  border-radius: var(--ag-r-card);
+  box-shadow: var(--ag-shadow);
+  font-family: var(--ag-font-heading);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--ag-heading);
+  counter-increment: ag2-step;
+}
+
+.ag2-step::before {
+  content: counter(ag2-step, decimal-leading-zero);
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--ag-cream);
+  border: 1px solid var(--ag-line-strong);
+  color: var(--ag-link);
+  font-size: 0.9375rem;
+}
+
+.ag2-step--goal {
+  background: var(--ag-forest);
+  border-color: var(--ag-forest);
+  color: var(--ag-on-dark);
+}
+
+.ag2-step--goal::before {
+  background: var(--ag-bright);
+  border-color: var(--ag-bright);
+  color: var(--ag-forest);
+}
+
+.ag2-steps-note {
+  margin-block-start: 32px;
+  max-inline-size: 70ch;
+  font-size: var(--ag-fs-lead);
+}
+
+/* ==========================================================================
+   7. Tabs and detail panel (Global Projects, Biochar)
+   ========================================================================== */
+.ag2-panel {
+  padding: clamp(24px, 3vw, 40px);
+  border-radius: var(--ag-r-panel);
+  background-color: var(--ag-forest);
+  background-image: var(--ag-pattern-dark), linear-gradient(135deg, var(--ag-forest) 0%, var(--ag-forest-2) 100%);
+  background-size: cover, auto;
+  color: var(--ag-on-dark-muted);
+}
+
+.ag2-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  padding-block: 4px 12px;
+  margin-block-end: 24px;
+  border-block-end: 1px solid var(--ag-line);
+}
+
+.ag2-panel .ag2-tablist {
+  border-block-end-color: rgb(255 255 255 / 0.18);
+}
+
+/* Beats Garda's global `button:not(.rm-style-default)` pill style */
+.ag2 button.ag2-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  min-block-size: 46px;
+  height: auto;
+  padding: 10px 20px;
+  border-radius: var(--ag-r-control);
+  border: 1px solid var(--ag-line-strong);
+  background: var(--ag-surface);
+  color: var(--ag-heading);
+  font-family: var(--ag-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ag2 button.ag2-tab:hover {
+  border-color: var(--ag-primary);
+  color: var(--ag-heading);
+  background: var(--ag-surface);
+}
+
+.ag2 button.ag2-tab[aria-selected="true"] {
+  background: var(--ag-forest);
+  border-color: var(--ag-forest);
+  color: var(--ag-on-dark);
+}
+
+/* Shape indicator, not colour alone */
+.ag2 button.ag2-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 14px 6px;
+  border-block-end: 3px solid var(--ag-bright);
+  border-radius: 2px;
+}
+
+.ag2-panel button.ag2-tab {
+  background: rgb(255 255 255 / 0.08);
+  border-color: rgb(255 255 255 / 0.3);
+  color: var(--ag-on-dark);
+}
+
+.ag2-panel button.ag2-tab:hover {
+  background: rgb(255 255 255 / 0.14);
+  border-color: var(--ag-bright);
+  color: var(--ag-on-dark);
+}
+
+.ag2-panel button.ag2-tab[aria-selected="true"] {
+  background: var(--ag-surface);
+  border-color: var(--ag-surface);
+  color: var(--ag-heading);
+}
+
+.ag2 button.ag2-tab:focus-visible {
+  outline: 3px solid var(--ag-bright);
+  outline-offset: 2px;
+}
+
+.ag2-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 24px 32px;
+}
+
+.ag2-detail dt {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ag-bright);
+  margin-block-end: 6px;
+}
+
+.ag2-detail dd {
+  margin: 0;
+  font-family: var(--ag-font-heading);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ag-on-dark);
+}
+
+.ag2-stage {
+  padding: 24px 28px;
+  margin-block-end: 48px;
+  border-radius: var(--ag-r-card);
+  background: var(--ag-cream);
+  border-inline-start: 4px solid var(--ag-primary);
+  font-size: var(--ag-fs-lead);
+  color: var(--ag-text-strong);
+}
+
+.ag2-stage strong {
+  color: var(--ag-heading);
+  font-family: var(--ag-font-heading);
+}
+
+/* ==========================================================================
+   8. Responsive data table
+   ========================================================================== */
+.ag2-table-wrap {
+  container-type: inline-size;
+  overflow: auto;
+  border-radius: var(--ag-r-card);
+  border: 1px solid var(--ag-line);
+  background: var(--ag-surface);
+  box-shadow: var(--ag-shadow);
+}
+
+.ag2-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+}
+
+.ag2-table caption {
+  caption-side: top;
+  text-align: start;
+  padding: 20px 24px;
+  font-family: var(--ag-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ag-heading);
+  border-block-end: 1px solid var(--ag-line);
+}
+
+.ag2-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  padding: 14px 24px;
+  background: var(--ag-forest);
+  color: var(--ag-on-dark);
+  text-align: start;
+  font-family: var(--ag-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ag2-table tbody :is(th, td) {
+  padding: 16px 24px;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--ag-line);
+  color: var(--ag-text-strong);
+}
+
+.ag2-table tbody tr:last-child :is(th, td) {
+  border-block-end: 0;
+}
+
+.ag2-table tbody th {
+  font-family: var(--ag-font-heading);
+  font-weight: 700;
+  color: var(--ag-heading);
+  white-space: nowrap;
+}
+
+@container (inline-size < 640px) {
+  .ag2-table :is(thead, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .ag2-table thead {
+    display: none;
+  }
+
+  .ag2-table tbody tr {
+    padding-block: 12px;
+    border-block-end: 1px solid var(--ag-line);
+  }
+
+  .ag2-table tbody :is(th, td) {
+    border: 0;
+    padding: 4px 20px;
+  }
+
+  .ag2-table tbody th {
+    font-size: 1.125rem;
+    padding-block: 8px;
+  }
+
+  .ag2-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 600;
+    color: var(--ag-heading);
+  }
+}
+
+/* ==========================================================================
+   9. Inline call-to-action (no second green block above the footer CTA)
+   ========================================================================== */
+.ag2-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 40px;
+  margin-block-start: 56px;
+  padding-block-start: 40px;
+  border-block-start: 1px solid var(--ag-line-strong);
+}
+
+.ag2-cta h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.ag2-cta p {
+  margin-block-start: 6px;
+  color: var(--ag-text);
+}
+
+/* ==========================================================================
+   10. Native <dialog> for team bios
+   ========================================================================== */
+dialog.ag2-dialog {
+  border: 0;
+  border-radius: var(--ag-r-card);
+  padding: 40px 32px 32px;
+  inline-size: min(560px, calc(100% - 32px));
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.35);
+  text-align: center;
+  color: var(--ag-text);
+  font-family: var(--ag-font-body);
+  overscroll-behavior: contain;
+}
+
+dialog.ag2-dialog::backdrop {
+  background: rgb(0 24 2 / 0.72);
+}
+
+dialog.ag2-dialog button.ag2-dialog-close {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-end: 14px;
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  min-block-size: 0;
+  padding: 0;
+  line-height: 1;
+  border-radius: var(--ag-r-control);
+  border: 1px solid var(--ag-line-strong);
+  background: var(--ag-surface);
+  color: var(--ag-heading);
+  font-size: 1.5rem;
+}
+
+dialog.ag2-dialog button.ag2-dialog-close:hover {
+  background: var(--ag-forest);
+  border-color: var(--ag-forest);
+  color: var(--ag-on-dark);
+}
+
+/* ==========================================================================
+   11. Small screens
+   ========================================================================== */
+@media (max-width: 900px) {
+  .ag2-head--split {
+    grid-template-columns: 1fr;
+  }
+
+  .ag2-cards--wrap > .ag2-card {
+    max-inline-size: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .ag2-kpis {
+    gap: 12px;
+  }
+
+  .ag2-kpi {
+    padding: 20px 12px;
+  }
+
+  .ag2-card {
+    padding: 24px 20px;
+  }
+
+  .ag2-panel {
+    border-radius: 32px 0 32px 0;
+  }
+
+  .ag2-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   12. Forced colours
+   ========================================================================== */
+@media (forced-colors: active) {
+  .ag2-card,
+  .ag2-kpi,
+  .ag2-step,
+  .ag2-panel {
+    border: 1px solid CanvasText;
+  }
+
+  .ag2-kicker,
+  .ag2-kpi--light .ag2-kpi-val,
+  #pxl-main .career-heading span {
+    color: CanvasText;
+    background: none;
+  }
+
+  .ag2 button.ag2-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
